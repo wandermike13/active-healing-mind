@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "walking",
+        "jogging",
+        "cycling",
+        "driving",
+        "passenger"
+      ]
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "end_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_seconds": {
+      "type": "number"
+    },
+    "distance_meters": {
+      "type": "number"
+    },
+    "avg_speed_kmh": {
+      "type": "number"
+    },
+    "max_speed_kmh": {
+      "type": "number"
+    },
+    "screen_on_seconds": {
+      "type": "number"
+    },
+    "screen_off_seconds": {
+      "type": "number"
+    },
+    "points_earned": {
+      "type": "number"
+    },
+    "risk_score": {
+      "type": "number"
+    },
+    "gps_path_encrypted": {
+      "type": "string"
+    },
+    "is_complete": {
+      "type": "boolean"
+    }
+  },
+  "required": [],
+  "name": "MovementSession"
+}

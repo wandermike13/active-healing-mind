@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "Active Healing Mind",
+    "slug": "active-healing-mind",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1B4F72"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.activemind.healing",
+      "infoPlist": {
+        "CFBundleLocalizations": ["en", "ja"],
+        "NSMicrophoneUsageDescription": "This app does not use the microphone.",
+        "NSUserNotificationsUsageDescription": "We send gentle weekly reminders to help you maintain your healing practice."
+      },
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1B4F72"
+      },
+      "package": "com.activemind.healing",
+      "permissions": ["NOTIFICATIONS"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#1B7A8A"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "your-eas-project-id"
+      },
+      "revenueCatApiKeyIos": "appl_your_ios_key",
+      "revenueCatApiKeyAndroid": "goog_your_android_key"
+    },
+    "owner": "your-expo-username",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "your-eas-update-url"
+    }
+  }
+}

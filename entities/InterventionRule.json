@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "properties": {
+    "account_id": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "self",
+        "parent",
+        "employer",
+        "school"
+      ]
+    },
+    "target_user_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "movement_modes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "walking",
+          "jogging",
+          "cycling",
+          "driving"
+        ]
+      }
+    },
+    "time_of_day_start": {
+      "type": "string"
+    },
+    "time_of_day_end": {
+      "type": "string"
+    },
+    "location_geofence": {
+      "type": "object"
+    },
+    "warning_sound_enabled": {
+      "type": "boolean"
+    },
+    "overlay_enabled": {
+      "type": "boolean"
+    },
+    "vibration_enabled": {
+      "type": "boolean"
+    },
+    "auto_lock_enabled": {
+      "type": "boolean"
+    },
+    "priority": {
+      "type": "number"
+    },
+    "created_by": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean"
+    }
+  },
+  "required": [],
+  "name": "InterventionRule"
+}

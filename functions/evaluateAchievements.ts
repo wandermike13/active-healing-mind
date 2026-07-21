@@ -1,0 +1,50 @@
+// Life Dog — Achievement Evaluator
+// Checks a user's stats against the achievement catalog and unlocks new achievements
+
+import { base44 } from "@base44/sdk";
+
+export default async function handler(req: Request) {
+  const { userId, totalScreenFreeMinutes, totalScreenFreeKm, streakDays, challengeWins, zeroScreenDays } = await req.json();
+
+  const catalog = await base44.entities.AchievementCatalog.filter({ is_active: true });
+  const existing = await base44.entities.Achievement.filter({ user_id: userId });
+  const unlockedKeys = existing.map((a: any) => a.achievement_type);
+
+  const newlyUnlocked = [];
+
+  for (const item of catalog) {
+    if (unlockedKeys.includes(item.achievement_key)) continue;
+
+    let met = false;
+    if (item.threshold_type === "screen_free_minutes" && totalScreenFreeMinutes >= item.threshold_value) met = true;
+    else if (item.threshold_type === "screen_free_km" && totalScreenFreeKm >= item.threshold_value) met = true;
+    else if (item.threshold_type === "streak_days" && streakDays >= item.threshold_value) met = true;
+    else if (item.threshold_type === "challenge_wins" && challengeWins >= item.threshold_value) met = true;
+    else if (item.threshold_type === "zero_screen_days" && zeroScreenDays >= item.threshold_value) met = true;
+
+    if (met) {
+      const achievement = await base44.entities.Achievement.create({
+        user_id: userId,
+        achievement_type: item.achievement_key,
+        name: item.name,
+        description: item.description,
+        icon: item.icon,
+        threshold_met: item.threshold_value,
+        unlocked_at: new Date().toISOString(),
+      });
+
+      // Award achievement points
+      await base44.entities.Reward.create({
+        user_id: userId,
+        reward_type: "badge",
+        points_value: item.points_awarded,
+        badge_name: item.name,
+        awarded_at: new Date().toISOString(),
+      });
+
+      newlyUnlocked.push({ achievementId: achievement.id, name: item.name, icon: item.icon, pointsAwarded: item.points_awarded });
+    }
+  }
+
+  return Response.json({ newlyUnlocked, totalNewAchievements: newlyUnlocked.length });
+}

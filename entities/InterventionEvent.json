@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "properties": {
+    "intervention_rule_id": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "movement_session_id": {
+      "type": "string"
+    },
+    "screen_event_id": {
+      "type": "string"
+    },
+    "intervention_type": {
+      "type": "string",
+      "enum": [
+        "warning_sound",
+        "overlay",
+        "vibration",
+        "auto_lock"
+      ]
+    },
+    "fired_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "user_response": {
+      "type": "string",
+      "enum": [
+        "dismissed",
+        "complied",
+        "ignored",
+        "unknown"
+      ]
+    },
+    "acknowledged_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [],
+  "name": "InterventionEvent"
+}

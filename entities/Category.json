@@ -1,0 +1,39 @@
+{
+  "properties": {
+    "name_en": {
+      "type": "string",
+      "description": "Category name in English"
+    },
+    "name_ja": {
+      "type": "string",
+      "description": "Category name in Japanese"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-safe slug for the category"
+    },
+    "description_en": {
+      "type": "string",
+      "description": "Short description in English"
+    },
+    "description_ja": {
+      "type": "string",
+      "description": "Short description in Japanese"
+    },
+    "icon": {
+      "type": "string",
+      "description": "Emoji or icon identifier for the category"
+    },
+    "sort_order": {
+      "type": "number",
+      "description": "Display order"
+    }
+  },
+  "required": [
+    "name_en",
+    "name_ja",
+    "slug"
+  ],
+  "type": "object",
+  "name": "Category"
+}

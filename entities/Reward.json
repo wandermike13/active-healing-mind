@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "reward_type": {
+      "type": "string",
+      "enum": [
+        "points",
+        "badge",
+        "streak"
+      ]
+    },
+    "points_value": {
+      "type": "number"
+    },
+    "badge_name": {
+      "type": "string"
+    },
+    "streak_count": {
+      "type": "number"
+    },
+    "streak_type": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "mode_based"
+      ]
+    },
+    "awarded_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [],
+  "name": "Reward"
+}

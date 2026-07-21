@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "properties": {
+    "oversight_relationship_id": {
+      "type": "string"
+    },
+    "alert_type": {
+      "type": "string",
+      "enum": [
+        "screen_on_moving",
+        "high_risk_repeated",
+        "streak_broken",
+        "achievement_unlocked",
+        "session_complete"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warning",
+        "critical"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "monitored_user_id": {
+      "type": "string"
+    },
+    "oversight_user_id": {
+      "type": "string"
+    },
+    "delivered_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "read_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "push",
+        "sms",
+        "email",
+        "slack",
+        "whatsapp"
+      ]
+    }
+  },
+  "required": [],
+  "name": "AlertNotification"
+}

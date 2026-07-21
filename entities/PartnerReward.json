@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "partner_account_id": {
+      "type": "string"
+    },
+    "reward_name": {
+      "type": "string"
+    },
+    "reward_description": {
+      "type": "string"
+    },
+    "points_cost": {
+      "type": "number"
+    },
+    "expiration_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "terms_url": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean"
+    },
+    "stock_remaining": {
+      "type": "number"
+    }
+  },
+  "required": [],
+  "name": "PartnerReward"
+}

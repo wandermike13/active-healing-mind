@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "properties": {
+    "achievement_key": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "threshold_type": {
+      "type": "string",
+      "enum": [
+        "screen_free_minutes",
+        "screen_free_km",
+        "streak_days",
+        "challenge_wins",
+        "zero_screen_days"
+      ]
+    },
+    "threshold_value": {
+      "type": "number"
+    },
+    "points_awarded": {
+      "type": "number"
+    },
+    "is_active": {
+      "type": "boolean"
+    }
+  },
+  "required": [],
+  "name": "AchievementCatalog"
+}

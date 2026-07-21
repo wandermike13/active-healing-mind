@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "achievement_id": {
+      "type": "string"
+    },
+    "share_type": {
+      "type": "string",
+      "enum": [
+        "achievement",
+        "weekly_stats",
+        "challenge_win",
+        "streak"
+      ]
+    },
+    "platform": {
+      "type": "string"
+    },
+    "share_url": {
+      "type": "string"
+    },
+    "card_image_url": {
+      "type": "string"
+    },
+    "shared_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [],
+  "name": "SocialShare"
+}

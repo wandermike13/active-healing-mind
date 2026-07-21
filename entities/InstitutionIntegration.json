@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "properties": {
+    "oversight_account_id": {
+      "type": "string"
+    },
+    "oversight_type": {
+      "type": "string",
+      "enum": [
+        "employer",
+        "school"
+      ]
+    },
+    "integration_type": {
+      "type": "string"
+    },
+    "api_endpoint": {
+      "type": "string"
+    },
+    "auth_token": {
+      "type": "string"
+    },
+    "sync_frequency": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "monthly"
+      ]
+    },
+    "last_sync_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "fields_synced": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "is_active": {
+      "type": "boolean"
+    }
+  },
+  "required": [],
+  "name": "InstitutionIntegration"
+}

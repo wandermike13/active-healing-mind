@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "device_type": {
+      "type": "string",
+      "enum": [
+        "mobile_ios",
+        "mobile_android",
+        "browser"
+      ]
+    },
+    "device_id": {
+      "type": "string"
+    },
+    "app_version": {
+      "type": "string"
+    },
+    "is_managed_device": {
+      "type": "boolean"
+    },
+    "managed_by_account_id": {
+      "type": "string"
+    },
+    "last_active_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "is_active": {
+      "type": "boolean"
+    }
+  },
+  "required": [],
+  "name": "DeviceSession"
+}

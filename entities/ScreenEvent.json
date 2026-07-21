@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "properties": {
+    "movement_session_id": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "screen_on",
+        "screen_off"
+      ]
+    },
+    "speed_at_event_kmh": {
+      "type": "number"
+    },
+    "duration_seconds": {
+      "type": "number"
+    },
+    "intervention_fired": {
+      "type": "boolean"
+    },
+    "intervention_type": {
+      "type": "string",
+      "enum": [
+        "warning_sound",
+        "overlay",
+        "vibration",
+        "auto_lock",
+        "none"
+      ]
+    }
+  },
+  "required": [],
+  "name": "ScreenEvent"
+}

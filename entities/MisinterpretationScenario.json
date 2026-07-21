@@ -1,0 +1,39 @@
+{
+  "properties": {
+    "term_romaji": {
+      "type": "string",
+      "description": "Reference to the WaseiEigoTerm by romaji"
+    },
+    "scenario_ja": {
+      "type": "string",
+      "description": "The setup of the funny situation in Japanese"
+    },
+    "scenario_en": {
+      "type": "string",
+      "description": "The setup of the funny situation in English"
+    },
+    "punchline_ja": {
+      "type": "string",
+      "description": "The funny misinterpretation punchline in Japanese"
+    },
+    "punchline_en": {
+      "type": "string",
+      "description": "The funny misinterpretation punchline in English"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "URL of generated cartoon image"
+    },
+    "video_url": {
+      "type": "string",
+      "description": "URL of video if available"
+    }
+  },
+  "required": [
+    "term_romaji",
+    "scenario_en",
+    "scenario_ja"
+  ],
+  "type": "object",
+  "name": "MisinterpretationScenario"
+}

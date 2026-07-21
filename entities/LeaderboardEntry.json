@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "period": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "monthly",
+        "all_time"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "global",
+        "friends",
+        "family",
+        "employer",
+        "school"
+      ]
+    },
+    "scope_id": {
+      "type": "string"
+    },
+    "rank": {
+      "type": "number"
+    },
+    "points": {
+      "type": "number"
+    },
+    "screen_free_km": {
+      "type": "number"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [],
+  "name": "LeaderboardEntry"
+}

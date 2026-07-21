@@ -8,12 +8,13 @@
         "admin"
       ]
     },
-    "is_premium": {
-      "type": "boolean"
-    },
     "push_token": {
       "type": "string",
-      "description": "Expo push notification token registered on device"
+      "description": "Expo push notification token registered from the user's device"
+    },
+    "notifications_enabled": {
+      "type": "boolean",
+      "description": "Whether the user has opted into push notifications"
     }
   },
   "required": []

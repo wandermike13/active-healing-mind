@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "properties": {
+    "oversight_account_id": {
+      "type": "string"
+    },
+    "oversight_type": {
+      "type": "string",
+      "enum": [
+        "family",
+        "employer",
+        "school"
+      ]
+    },
+    "monitored_user_id": {
+      "type": "string"
+    },
+    "consent_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "granted",
+        "revoked"
+      ]
+    },
+    "consent_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "monitoring_mode": {
+      "type": "string",
+      "enum": [
+        "transparent",
+        "stealth"
+      ]
+    },
+    "device_ownership": {
+      "type": "string",
+      "enum": [
+        "personal",
+        "managed"
+      ]
+    },
+    "consent_log": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "required": [],
+  "name": "OversightRelationship"
+}

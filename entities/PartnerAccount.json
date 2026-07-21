@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "properties": {
+    "partner_name": {
+      "type": "string"
+    },
+    "partner_type": {
+      "type": "string",
+      "enum": [
+        "insurance",
+        "business",
+        "institutional"
+      ]
+    },
+    "api_key": {
+      "type": "string"
+    },
+    "reward_catalog_url": {
+      "type": "string"
+    },
+    "webhook_url": {
+      "type": "string"
+    },
+    "revenue_share_pct": {
+      "type": "number"
+    },
+    "is_active": {
+      "type": "boolean"
+    }
+  },
+  "required": [],
+  "name": "PartnerAccount"
+}

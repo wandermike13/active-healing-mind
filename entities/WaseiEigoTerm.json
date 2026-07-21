@@ -1,0 +1,74 @@
+{
+  "properties": {
+    "katakana": {
+      "type": "string",
+      "description": "The term in katakana script"
+    },
+    "romaji": {
+      "type": "string",
+      "description": "Romanized pronunciation"
+    },
+    "english_spelling": {
+      "type": "string",
+      "description": "How the term is spelled in English letters as used in Japan"
+    },
+    "ja_assumed_meaning": {
+      "type": "string",
+      "description": "The meaning Japanese speakers attach to this word"
+    },
+    "actual_english_meaning": {
+      "type": "string",
+      "description": "What the word actually means in standard English, or note that it doesn't exist"
+    },
+    "correct_alternative": {
+      "type": "string",
+      "description": "The proper English expression Japanese speakers should use instead"
+    },
+    "category_slug": {
+      "type": "string",
+      "description": "Reference to Category slug"
+    },
+    "example_ja": {
+      "type": "string",
+      "description": "Example sentence in Japanese"
+    },
+    "example_en": {
+      "type": "string",
+      "description": "Example sentence in English"
+    },
+    "etymology_note": {
+      "type": "string",
+      "description": "Brief explanation of how/why the divergence occurred"
+    },
+    "illustration_prompt": {
+      "type": "string",
+      "description": "Prompt for AI image generation of the misinterpretation cartoon"
+    },
+    "illustration_url": {
+      "type": "string",
+      "description": "URL of generated cartoon illustration"
+    },
+    "video_url": {
+      "type": "string",
+      "description": "URL of demonstration video if available"
+    },
+    "first_letter": {
+      "type": "string",
+      "description": "First letter of romaji for alphabetized browsing (uppercase)"
+    },
+    "popularity": {
+      "type": "number",
+      "description": "Popularity rank 1-10 for sorting"
+    }
+  },
+  "required": [
+    "katakana",
+    "romaji",
+    "english_spelling",
+    "ja_assumed_meaning",
+    "actual_english_meaning",
+    "first_letter"
+  ],
+  "type": "object",
+  "name": "WaseiEigoTerm"
+}

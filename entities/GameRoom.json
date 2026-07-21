@@ -1,0 +1,97 @@
+{
+  "properties": {
+    "room_code": {
+      "type": "string",
+      "description": "4-character room code"
+    },
+    "host_id": {
+      "type": "string",
+      "description": "Host player device ID"
+    },
+    "host_name": {
+      "type": "string",
+      "description": "Host player name"
+    },
+    "guest_id": {
+      "type": "string",
+      "description": "Guest player device ID, empty if not joined"
+    },
+    "guest_name": {
+      "type": "string",
+      "description": "Guest player name"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "waiting",
+        "connected",
+        "playing",
+        "finished"
+      ],
+      "description": "Room lifecycle status"
+    },
+    "current_round": {
+      "type": "number",
+      "description": "Current round number, starts at 1"
+    },
+    "total_rounds": {
+      "type": "number",
+      "description": "Total rounds in the match, default 10"
+    },
+    "pointer_role": {
+      "type": "string",
+      "enum": [
+        "host",
+        "guest"
+      ],
+      "description": "Who is currently the pointer"
+    },
+    "pointed_direction": {
+      "type": "string",
+      "enum": [
+        "up",
+        "down",
+        "left",
+        "right",
+        "none"
+      ],
+      "description": "Direction the pointer chose this round"
+    },
+    "dodge_result": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "success",
+        "fail",
+        "timeout"
+      ],
+      "description": "Dodger's result this round"
+    },
+    "host_score": {
+      "type": "number",
+      "description": "Host's score"
+    },
+    "guest_score": {
+      "type": "number",
+      "description": "Guest's score"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "ready",
+        "pointing",
+        "dodging",
+        "result",
+        "swapping"
+      ],
+      "description": "Current game phase within a round"
+    },
+    "last_updated": {
+      "type": "string",
+      "description": "ISO timestamp of last state update"
+    }
+  },
+  "type": "object",
+  "required": [],
+  "name": "GameRoom"
+}

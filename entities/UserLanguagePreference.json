@@ -1,0 +1,22 @@
+{
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "The user identifier"
+    },
+    "language": {
+      "type": "string",
+      "description": "Preferred interface language",
+      "enum": [
+        "en",
+        "ja"
+      ]
+    }
+  },
+  "required": [
+    "user_id",
+    "language"
+  ],
+  "type": "object",
+  "name": "UserLanguagePreference"
+}

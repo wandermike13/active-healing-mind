@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "properties": {
+    "parent_user_id": {
+      "type": "string"
+    },
+    "family_name": {
+      "type": "string"
+    },
+    "plan_type": {
+      "type": "string",
+      "enum": [
+        "free",
+        "family_basic",
+        "family_premium"
+      ]
+    },
+    "subscription_id": {
+      "type": "string"
+    },
+    "member_user_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [],
+  "name": "FamilyAccount"
+}

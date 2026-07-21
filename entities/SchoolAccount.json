@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "properties": {
+    "admin_user_id": {
+      "type": "string"
+    },
+    "institution_name": {
+      "type": "string"
+    },
+    "institution_type": {
+      "type": "string",
+      "enum": [
+        "primary",
+        "secondary",
+        "university",
+        "private",
+        "other"
+      ]
+    },
+    "student_count": {
+      "type": "number"
+    },
+    "plan_type": {
+      "type": "string",
+      "enum": [
+        "per_seat",
+        "org_basic",
+        "org_premium"
+      ]
+    },
+    "subscription_id": {
+      "type": "string"
+    },
+    "api_key": {
+      "type": "string"
+    },
+    "slack_channel": {
+      "type": "string"
+    },
+    "safety_contact_email": {
+      "type": "string"
+    }
+  },
+  "required": [],
+  "name": "SchoolAccount"
+}
