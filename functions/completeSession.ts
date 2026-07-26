@@ -11,6 +11,42 @@ const RATES: Record<string, number> = {
   stationary: 0.0,
 };
 
+/**
+ * FIX 4: Counts CONSECUTIVE days with rewards ending today (or yesterday,
+ * since today's reward is being created now). A "streak" means days in a row,
+ * not just any N days within a window.
+ */
+function getConsecutiveStreak(allRewards: any[]): number {
+  const days = new Set<string>();
+  for (const r of allRewards) {
+    const d = r.awarded_at || r.created_date;
+    if (d) days.add(new Date(d).toISOString().slice(0, 10));
+  }
+
+  let streak = 0;
+  const today = new Date();
+  const todayStr = today.toISOString().slice(0, 10);
+
+  // If today doesn't have a reward yet (we're creating it now), start from yesterday
+  let cursor = new Date(today);
+  if (!days.has(todayStr)) {
+    cursor.setDate(cursor.getDate() - 1);
+  }
+
+  // Walk backwards counting consecutive days
+  while (true) {
+    const dayStr = cursor.toISOString().slice(0, 10);
+    if (days.has(dayStr)) {
+      streak++;
+      cursor.setDate(cursor.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+
+  return streak;
+}
+
 Deno.serve(async (req: Request) => {
   const base44 = createClientFromRequest(req);
   let body: any = {};
@@ -81,24 +117,12 @@ Deno.serve(async (req: Request) => {
       const ratePerSec = (RATES[effectiveMode] ?? 0) / 60;
       const basePoints = offSecs * ratePerSec;
 
-      // Streak check via distinct reward days
-      const now = new Date();
+      // FIX 4: Streak check — now counts CONSECUTIVE days, not total days in a window
       const allRewards: any[] = await base44.entities.Reward.filter({ user_id: userId });
+      const streak = getConsecutiveStreak(allRewards);
 
-      const daysWithReward = (since: Date) => {
-        const days = new Set<string>();
-        for (const r of allRewards) {
-          const d = r.awarded_at || r.created_date;
-          if (d && new Date(d) >= since) days.add(new Date(d).toISOString().slice(0, 10));
-        }
-        return days.size;
-      };
-
-      const days30 = daysWithReward(new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000));
-      const days7  = daysWithReward(new Date(now.getTime() -  7 * 24 * 60 * 60 * 1000));
-
-      if (days30 >= 29)     { streakType = '30-day'; multiplier = 2.0; }
-      else if (days7 >= 6)  { streakType = '7-day';  multiplier = 1.5; }
+      if (streak >= 30)     { streakType = '30-day'; multiplier = 2.0; }
+      else if (streak >= 7)  { streakType = '7-day';  multiplier = 1.5; }
 
       pointsAwarded = Math.round(basePoints * multiplier * 100) / 100;
 
@@ -108,9 +132,9 @@ Deno.serve(async (req: Request) => {
         reward_type:  'points',
         points_value: pointsAwarded,
         badge_name:   pointsAwarded >= 50 ? 'Super Mover' : 'Daily Mover',
-        streak_count: Math.max(days30, days7),
+        streak_count: streak,
         streak_type:  streakType,
-        awarded_at:   now.toISOString(),
+        awarded_at:   new Date().toISOString(),
       });
     }
 
