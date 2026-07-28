@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "properties": {
+    "parent_user_id": {
+      "type": "string",
+      "description": "Parent/guardian account ID"
+    },
+    "child_name": {
+      "type": "string",
+      "description": "Child's name"
+    },
+    "age_years": {
+      "type": "number",
+      "description": "Child's age in years (3-9)"
+    },
+    "native_language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "ja",
+        "bilingual"
+      ],
+      "description": "Child's primary/native language"
+    },
+    "learning_language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "ja"
+      ],
+      "description": "Language child is learning (if different from native)"
+    },
+    "reading_level": {
+      "type": "number",
+      "description": "Current reading level (1-5), auto-updated from session data",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "preferred_story_genres": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Child's favorite story types"
+    },
+    "weekly_goal_minutes": {
+      "type": "number",
+      "description": "Parent-set goal for reading time per week"
+    },
+    "has_completed_onboarding": {
+      "type": "boolean",
+      "description": "Whether the child has done the initial onboarding"
+    },
+    "camera_permission_granted": {
+      "type": "boolean",
+      "description": "Whether app has camera access for OCR"
+    },
+    "microphone_permission_granted": {
+      "type": "boolean",
+      "description": "Whether app has microphone access for pronunciation recording"
+    }
+  },
+  "required": [
+    "parent_user_id",
+    "child_name",
+    "age_years",
+    "native_language"
+  ],
+  "name": "ChildProfile"
+}

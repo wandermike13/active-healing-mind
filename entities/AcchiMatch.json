@@ -1,0 +1,115 @@
+{
+  "type": "object",
+  "properties": {
+    "player1_id": {
+      "type": "string",
+      "description": "First player ID"
+    },
+    "player1_display_name": {
+      "type": "string",
+      "description": "Player 1's display name at match time"
+    },
+    "player2_id": {
+      "type": "string",
+      "description": "Second player ID (or AI for solo)"
+    },
+    "player2_display_name": {
+      "type": "string",
+      "description": "Player 2's display name (or 'AI' for solo)"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "solo",
+        "passphone",
+        "bluetooth",
+        "online"
+      ],
+      "description": "Match mode played"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "description": "Difficulty level (solo mode only)"
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "best_of_3",
+        "best_of_5",
+        "best_of_7"
+      ],
+      "description": "Match format (default: best_of_3)"
+    },
+    "total_rounds": {
+      "type": "number",
+      "description": "Number of rounds played"
+    },
+    "player1_score": {
+      "type": "number",
+      "description": "Player 1 final score"
+    },
+    "player2_score": {
+      "type": "number",
+      "description": "Player 2 final score"
+    },
+    "winner_id": {
+      "type": "string",
+      "description": "ID of winning player"
+    },
+    "is_ranked": {
+      "type": "boolean",
+      "description": "Whether this match affects ELO (online ranked only)"
+    },
+    "player1_elo_change": {
+      "type": "number",
+      "description": "ELO rating change for player 1"
+    },
+    "player2_elo_change": {
+      "type": "number",
+      "description": "ELO rating change for player 2"
+    },
+    "average_reaction_time_ms": {
+      "type": "number",
+      "description": "Average reaction time across all rounds (milliseconds)"
+    },
+    "fastest_reaction_ms": {
+      "type": "number",
+      "description": "Fastest reaction time in the match (milliseconds)"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO timestamp when match started"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO timestamp when match completed"
+    },
+    "duration_seconds": {
+      "type": "number",
+      "description": "Total match duration in seconds"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_progress",
+        "completed",
+        "abandoned",
+        "forfeited"
+      ],
+      "description": "Match status"
+    }
+  },
+  "required": [
+    "player1_id",
+    "player2_id",
+    "mode"
+  ],
+  "name": "AcchiMatch"
+}

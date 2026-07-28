@@ -1,0 +1,69 @@
+{
+  "type": "object",
+  "properties": {
+    "word_en": {
+      "type": "string",
+      "description": "English word"
+    },
+    "word_ja": {
+      "type": "string",
+      "description": "Japanese word / kanji"
+    },
+    "reading_hiragana": {
+      "type": "string",
+      "description": "Hiragana reading if kanji"
+    },
+    "definition_en": {
+      "type": "string",
+      "description": "Definition in English"
+    },
+    "definition_ja": {
+      "type": "string",
+      "description": "Definition in Japanese"
+    },
+    "age_group": {
+      "type": "number",
+      "description": "Recommended age: 1 (3-4yo), 2 (4-5yo), 3 (5-6yo), 4 (6-8yo), 5 (8-9yo)",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "example_sentence_en": {
+      "type": "string",
+      "description": "Example sentence in English"
+    },
+    "example_sentence_ja": {
+      "type": "string",
+      "description": "Example sentence in Japanese"
+    },
+    "pronunciation_audio_url": {
+      "type": "string",
+      "description": "URL to native speaker audio pronunciation"
+    },
+    "word_illustration_url": {
+      "type": "string",
+      "description": "URL of illustration of the word"
+    },
+    "phonetic_breakdown": {
+      "type": "string",
+      "description": "Breakdown of syllables for coaching (e.g., 'but-ter-fly')"
+    },
+    "category": {
+      "type": "string",
+      "description": "Word category (e.g., 'animals', 'colors', 'actions')"
+    },
+    "frequency_in_stories": {
+      "type": "number",
+      "description": "How often this word appears across stories"
+    }
+  },
+  "required": [
+    "word_en",
+    "age_group"
+  ],
+  "name": "VocabularyWord"
+}

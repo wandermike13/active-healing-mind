@@ -1,0 +1,85 @@
+{
+  "type": "object",
+  "properties": {
+    "match_id": {
+      "type": "string",
+      "description": "Reference to parent match"
+    },
+    "round_number": {
+      "type": "number",
+      "description": "Round number within the match (1-7)"
+    },
+    "pointer_id": {
+      "type": "string",
+      "description": "Player ID of the Pointer role"
+    },
+    "guesser_id": {
+      "type": "string",
+      "description": "Player ID of the Guesser role"
+    },
+    "pointer_direction": {
+      "type": "string",
+      "enum": [
+        "up",
+        "down",
+        "left",
+        "right"
+      ],
+      "description": "Direction chosen by Pointer"
+    },
+    "guesser_direction": {
+      "type": "string",
+      "enum": [
+        "up",
+        "down",
+        "left",
+        "right"
+      ],
+      "description": "Direction detected for Guesser"
+    },
+    "round_result": {
+      "type": "string",
+      "enum": [
+        "pointer_win",
+        "guesser_win",
+        "timeout",
+        "invalid"
+      ],
+      "description": "Outcome of the round"
+    },
+    "reaction_time_ms": {
+      "type": "number",
+      "description": "Time from Pointer lock to Guesser detection (milliseconds)"
+    },
+    "reaction_time_bonus_multiplier": {
+      "type": "number",
+      "description": "Multiplier applied (1.0x, 1.2x, 1.5x, 2.0x)"
+    },
+    "pointer_points": {
+      "type": "number",
+      "description": "Points awarded to Pointer for this round"
+    },
+    "guesser_points": {
+      "type": "number",
+      "description": "Points awarded to Guesser for this round"
+    },
+    "streak_bonus_points": {
+      "type": "number",
+      "description": "Bonus points from consecutive wins"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO timestamp when round completed"
+    }
+  },
+  "required": [
+    "match_id",
+    "round_number",
+    "pointer_id",
+    "guesser_id",
+    "pointer_direction",
+    "guesser_direction"
+  ],
+  "name": "AcchiRound"
+}

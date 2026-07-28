@@ -1,0 +1,73 @@
+{
+  "type": "object",
+  "properties": {
+    "player_id": {
+      "type": "string",
+      "description": "Player ID who unlocked the achievement"
+    },
+    "achievement_key": {
+      "type": "string",
+      "enum": [
+        "lightning_reflexes",
+        "undefeated",
+        "acchi_master",
+        "globe_trotter",
+        "perfect_night",
+        "comedown",
+        "rival_slayer",
+        "untouchable"
+      ],
+      "description": "Achievement identifier"
+    },
+    "achievement_name": {
+      "type": "string",
+      "description": "Human-readable achievement name"
+    },
+    "achievement_description": {
+      "type": "string",
+      "description": "What was accomplished"
+    },
+    "icon_url": {
+      "type": "string",
+      "description": "URL to achievement icon/badge"
+    },
+    "threshold_type": {
+      "type": "string",
+      "enum": [
+        "reaction_time",
+        "consecutive_wins",
+        "total_wins",
+        "region",
+        "special"
+      ],
+      "description": "What triggered this achievement"
+    },
+    "threshold_value": {
+      "type": "number",
+      "description": "Value that triggered it (e.g., 10 for 10-win streak)"
+    },
+    "points_awarded": {
+      "type": "number",
+      "description": "Points granted for unlocking"
+    },
+    "unlocked_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO timestamp when unlocked"
+    },
+    "shared_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO timestamp when shared to social media (optional)"
+    },
+    "share_card_url": {
+      "type": "string",
+      "description": "URL to shareable achievement card image"
+    }
+  },
+  "required": [
+    "player_id",
+    "achievement_key"
+  ],
+  "name": "AcchiAchievement"
+}

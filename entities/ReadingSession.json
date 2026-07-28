@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Child user ID"
+    },
+    "story_id": {
+      "type": "string",
+      "description": "Reference to BedtimeStory"
+    },
+    "session_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the reading session occurred"
+    },
+    "duration_seconds": {
+      "type": "number",
+      "description": "How long the session lasted"
+    },
+    "camera_image_url": {
+      "type": "string",
+      "description": "Captured image of child reading (for OCR processing)"
+    },
+    "ocr_text_extracted": {
+      "type": "string",
+      "description": "Raw text extracted by OCR engine from camera image"
+    },
+    "ocr_accuracy_percent": {
+      "type": "number",
+      "description": "Confidence score of OCR (0-100)"
+    },
+    "words_read": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of words successfully read from the OCR text"
+    },
+    "words_skipped": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Words child skipped or mispronounced"
+    },
+    "pronunciation_correct_count": {
+      "type": "number",
+      "description": "How many words pronounced correctly"
+    },
+    "pronunciation_accuracy_percent": {
+      "type": "number",
+      "description": "Overall pronunciation accuracy (0-100)"
+    },
+    "comprehension_notes": {
+      "type": "string",
+      "description": "Parent/coach observations about comprehension"
+    },
+    "achievements_unlocked": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Any badges/achievements earned this session"
+    },
+    "is_completed": {
+      "type": "boolean",
+      "description": "Was the full story completed"
+    }
+  },
+  "required": [
+    "user_id",
+    "story_id",
+    "session_date"
+  ],
+  "name": "ReadingSession"
+}

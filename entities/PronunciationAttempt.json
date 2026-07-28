@@ -1,0 +1,61 @@
+{
+  "type": "object",
+  "properties": {
+    "reading_session_id": {
+      "type": "string",
+      "description": "Reference to ReadingSession"
+    },
+    "word_id": {
+      "type": "string",
+      "description": "Reference to VocabularyWord being practiced"
+    },
+    "word_text": {
+      "type": "string",
+      "description": "The word being pronounced"
+    },
+    "audio_url": {
+      "type": "string",
+      "description": "URL of child's recorded pronunciation attempt"
+    },
+    "reference_audio_url": {
+      "type": "string",
+      "description": "URL of native speaker reference pronunciation"
+    },
+    "phoneme_analysis": {
+      "type": "object",
+      "description": "JSON object with phoneme-by-phoneme accuracy scores"
+    },
+    "accuracy_percent": {
+      "type": "number",
+      "description": "Overall pronunciation accuracy (0-100)"
+    },
+    "confidence_score": {
+      "type": "number",
+      "description": "AI confidence in the analysis (0-100)"
+    },
+    "corrective_feedback": {
+      "type": "string",
+      "description": "Coaching feedback (e.g., 'The 'th' sound needs to be softer')"
+    },
+    "attempt_number": {
+      "type": "number",
+      "description": "Which attempt this is (1st, 2nd, 3rd, etc.)"
+    },
+    "was_correct": {
+      "type": "boolean",
+      "description": "Did child pronounce it correctly?"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this attempt was recorded"
+    }
+  },
+  "required": [
+    "reading_session_id",
+    "word_id",
+    "word_text",
+    "audio_url"
+  ],
+  "name": "PronunciationAttempt"
+}

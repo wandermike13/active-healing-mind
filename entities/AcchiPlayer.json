@@ -1,0 +1,93 @@
+{
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Reference to authenticated user (if online)"
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Player's username (2-32 chars)"
+    },
+    "avatar_url": {
+      "type": "string",
+      "description": "URL to player's avatar image"
+    },
+    "avatar_frame": {
+      "type": "string",
+      "description": "Cosmetic frame around avatar (free/premium)"
+    },
+    "elo_rating": {
+      "type": "number",
+      "description": "Current ELO rating (starts at 1000)"
+    },
+    "total_matches": {
+      "type": "number",
+      "description": "Lifetime match count"
+    },
+    "total_wins": {
+      "type": "number",
+      "description": "Total matches won"
+    },
+    "total_losses": {
+      "type": "number",
+      "description": "Total matches lost"
+    },
+    "win_rate_percent": {
+      "type": "number",
+      "description": "Win rate as percentage (0-100)"
+    },
+    "best_reaction_time_ms": {
+      "type": "number",
+      "description": "Fastest dodge reaction time recorded (milliseconds)"
+    },
+    "current_win_streak": {
+      "type": "number",
+      "description": "Current consecutive win streak"
+    },
+    "best_win_streak": {
+      "type": "number",
+      "description": "All-time best win streak"
+    },
+    "country": {
+      "type": "string",
+      "description": "2-letter country code (JP, US, etc.)"
+    },
+    "region": {
+      "type": "string",
+      "description": "Region for leaderboard (Japan, Asia, Global)"
+    },
+    "preferred_mode": {
+      "type": "string",
+      "enum": [
+        "solo",
+        "passphone",
+        "bluetooth",
+        "online"
+      ],
+      "description": "Favorite game mode"
+    },
+    "privacy_setting": {
+      "type": "string",
+      "enum": [
+        "public",
+        "friends_only",
+        "private"
+      ],
+      "description": "Profile visibility level"
+    },
+    "is_banned": {
+      "type": "boolean",
+      "description": "Whether account is suspended for rule violation"
+    },
+    "last_played": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO timestamp of last match"
+    }
+  },
+  "required": [
+    "display_name"
+  ],
+  "name": "AcchiPlayer"
+}

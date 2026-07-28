@@ -1,0 +1,69 @@
+{
+  "type": "object",
+  "properties": {
+    "player_id": {
+      "type": "string",
+      "description": "Reference to AcchiPlayer"
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Player's display name at snapshot time"
+    },
+    "leaderboard_type": {
+      "type": "string",
+      "enum": [
+        "global_all_time",
+        "weekly",
+        "friends",
+        "regional_japan",
+        "regional_asia",
+        "regional_global"
+      ],
+      "description": "Which leaderboard this entry belongs to"
+    },
+    "rank": {
+      "type": "number",
+      "description": "Current rank position (1 = first place)"
+    },
+    "total_wins": {
+      "type": "number",
+      "description": "Total wins (for global_all_time)"
+    },
+    "weekly_wins": {
+      "type": "number",
+      "description": "Wins this week (for weekly leaderboard)"
+    },
+    "elo_rating": {
+      "type": "number",
+      "description": "Current ELO rating"
+    },
+    "best_reaction_time_ms": {
+      "type": "number",
+      "description": "Fastest reaction time on record"
+    },
+    "win_streak": {
+      "type": "number",
+      "description": "Current consecutive win streak"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO timestamp of last calculation"
+    },
+    "period_start": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Start of ranking period (null for all-time)"
+    },
+    "period_end": {
+      "type": "string",
+      "format": "date-time",
+      "description": "End of ranking period (null for all-time)"
+    }
+  },
+  "required": [
+    "player_id",
+    "leaderboard_type"
+  ],
+  "name": "AcchiLeaderboard"
+}

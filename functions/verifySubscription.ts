@@ -1,124 +1,150 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { Request, Response } from 'express';
 
 /**
- * Verifies a user's RevenueCat subscription / purchase status via their REST API.
- *
- * Supports TWO apps:
- *   - Active Healing Mind  → entitlement "ahm_pro"      → updates is_premium
- *   - Life Dog             → entitlement "lifedog_ad_free" → updates is_ad_free
- *
- * POST body: {
- *   revenuecat_user_id: string,   // RevenueCat app user ID (usually same as user_id)
- *   user_id: string,              // Base44 User entity ID
- *   app: "ahm" | "lifedog"        // Which app to check (default: "ahm")
+ * Life Dog RevenueCat Subscription Verification
+ * 
+ * Called on app launch to sync subscription entitlements with user profile.
+ * Updates `User.is_ad_free` based on current RevenueCat entitlements.
+ * 
+ * Request body:
+ * {
+ *   "user_id": "string",
+ *   "app_user_id": "string (RevenueCat app user ID)"
  * }
- * Returns: {
- *   is_premium: boolean,          // AHM only
- *   is_ad_free: boolean,          // Life Dog only
- *   entitlement: string | null,
- *   expires_at: string | null,
- *   updated: boolean
+ * 
+ * Returns:
+ * {
+ *   "success": true,
+ *   "is_ad_free": boolean,
+ *   "entitlements": string[],
+ *   "synced_at": timestamp
  * }
- *
- * Requires REVENUECAT_SECRET_API_KEY environment variable.
  */
-Deno.serve(async (req) => {
+
+interface VerifySubscriptionRequest {
+  user_id: string;
+  app_user_id: string;
+}
+
+interface RevenueCatCustomerResponse {
+  subscriber: {
+    entitlements: Record<string, {
+      expires_date: string | null;
+    }>;
+    subscriptions: Record<string, any>;
+  };
+}
+
+export default async function verifySubscription(
+  req: Request,
+  res: Response
+): Promise<void> {
   try {
-    const base44 = createClientFromRequest(req);
-    const { revenuecat_user_id, user_id, app = "ahm" } = await req.json();
+    const { user_id, app_user_id } = req.body as VerifySubscriptionRequest;
 
-    if (!revenuecat_user_id) {
-      return Response.json({ error: "revenuecat_user_id is required" }, { status: 400 });
+    // Validate inputs
+    if (!user_id || !app_user_id) {
+      res.status(400).json({
+        success: false,
+        error: 'Missing user_id or app_user_id',
+      });
+      return;
     }
 
-    // Get RevenueCat secret API key from environment
-    const rcSecretKey = Deno.env.get("REVENUECAT_SECRET_API_KEY");
-    if (!rcSecretKey) {
-      return Response.json({
-        error: "REVENUECAT_SECRET_API_KEY not configured. Set it via secrets."
-      }, { status: 500 });
+    const revenueCatApiKey = process.env.REVENUECAT_API_KEY;
+    if (!revenueCatApiKey) {
+      console.error('REVENUECAT_API_KEY not configured');
+      res.status(500).json({
+        success: false,
+        error: 'RevenueCat API key not configured',
+      });
+      return;
     }
 
-    // Call RevenueCat REST API to get subscriber info
-    const rcResponse = await fetch(
-      `https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(revenuecat_user_id)}`,
-      {
-        headers: {
-          "Authorization": `Bearer ${rcSecretKey}`,
-          "Content-Type": "application/json"
-        }
+    // Fetch customer data from RevenueCat
+    const revenueCatUrl = `https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(
+      app_user_id
+    )}`;
+
+    const revenueCatResponse = await fetch(revenueCatUrl, {
+      method: 'GET',
+      headers: {
+        'Authorization': `Bearer ${revenueCatApiKey}`,
+        'Content-Type': 'application/json',
+      },
+    });
+
+    if (!revenueCatResponse.ok) {
+      if (revenueCatResponse.status === 404) {
+        // Customer not found — new user, no entitlements
+        res.json({
+          success: true,
+          is_ad_free: false,
+          entitlements: [],
+          synced_at: new Date().toISOString(),
+        });
+        return;
       }
+
+      throw new Error(
+        `RevenueCat API error: ${revenueCatResponse.status} ${revenueCatResponse.statusText}`
+      );
+    }
+
+    const customerData: RevenueCatCustomerResponse =
+      await revenueCatResponse.json();
+    const entitlements = customerData.subscriber.entitlements || {};
+
+    // Check if lifedog_ad_free is active
+    const adFreeEntitlement = entitlements.lifedog_ad_free;
+    const isAdFree =
+      adFreeEntitlement && adFreeEntitlement.expires_date === null;
+
+    // Get list of active entitlements
+    const activeEntitlements = Object.entries(entitlements)
+      .filter(([, data]) => data.expires_date === null)
+      .map(([key]) => key);
+
+    // Update user profile in Base44 (via service role to bypass RLS)
+    const updateUserUrl = new URL(
+      `https://api.base44.com/v1/entities/User/${user_id}`,
+      process.env.BASE44_API_URL || 'https://api.base44.com'
     );
 
-    if (!rcResponse.ok) {
-      return Response.json({
-        error: `RevenueCat API returned ${rcResponse.status}`,
-        is_premium: false,
-        is_ad_free: false
-      }, { status: 502 });
+    const updateResponse = await fetch(updateUserUrl.toString(), {
+      method: 'PATCH',
+      headers: {
+        'Authorization': `Bearer ${process.env.BASE44_SERVICE_TOKEN || ''}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        data: {
+          is_ad_free: isAdFree,
+          subscription_entitlements: activeEntitlements,
+          last_subscription_check: new Date().toISOString(),
+        },
+      }),
+    });
+
+    if (!updateResponse.ok) {
+      console.warn(
+        `Failed to update user subscription status: ${updateResponse.status}`
+      );
+      // Don't fail the whole request if user update fails
+      // RevenueCat data is correct; local sync may catch up later
     }
 
-    const rcData = await rcResponse.json();
-    const subscriber = rcData.subscriber || {};
-    const entitlements = subscriber.entitlements || {};
-
-    // Determine which entitlement to check based on app
-    let entitlementKey: string;
-    let resultField: "is_premium" | "is_ad_free";
-    let userEntityField: string;
-
-    if (app === "lifedog") {
-      entitlementKey = "lifedog_ad_free";
-      resultField = "is_ad_free";
-      userEntityField = "is_ad_free";
-    } else {
-      entitlementKey = "ahm_pro";
-      resultField = "is_premium";
-      userEntityField = "is_premium";
-    }
-
-    const entitlement = entitlements[entitlementKey];
-
-    let isActive = false;
-    let expiresAt = null;
-
-    if (entitlement) {
-      isActive = entitlement.isActive !== false;
-      expiresAt = entitlement.expires_at || null;
-
-      // Check if expired (for subscriptions — non-consumable won't have expires_at)
-      if (expiresAt) {
-        const expiry = new Date(expiresAt);
-        if (expiry < new Date()) {
-          isActive = false;
-        }
-      }
-    }
-
-    // Update User entity if user_id was provided
-    let updated = false;
-    if (user_id) {
-      try {
-        const user = await base44.entities.User.get(user_id);
-        if (user && user[userEntityField] !== isActive) {
-          await base44.entities.User.update(user_id, { [userEntityField]: isActive });
-          updated = true;
-        }
-      } catch (e) {
-        // User update failed — still return the status
-      }
-    }
-
-    const response: Record<string, any> = {
-      entitlement: isActive ? entitlementKey : null,
-      expires_at: expiresAt,
-      updated: updated
-    };
-    response[resultField] = isActive;
-
-    return Response.json(response);
-
-  } catch (e) {
-    return Response.json({ error: e.message }, { status: 500 });
+    res.json({
+      success: true,
+      is_ad_free: isAdFree,
+      entitlements: activeEntitlements,
+      synced_at: new Date().toISOString(),
+    });
+  } catch (error) {
+    console.error('verifySubscription error:', error);
+    res.status(500).json({
+      success: false,
+      error: error instanceof Error ? error.message : 'Unknown error',
+    });
   }
-});
+}

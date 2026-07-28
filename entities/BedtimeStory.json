@@ -1,0 +1,59 @@
+{
+  "type": "object",
+  "properties": {
+    "title_en": {
+      "type": "string",
+      "description": "Story title in English"
+    },
+    "title_ja": {
+      "type": "string",
+      "description": "Story title in Japanese"
+    },
+    "difficulty_level": {
+      "type": "number",
+      "description": "Age-graded difficulty: 1 (ages 3-4) to 5 (ages 8-9)",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "content_text": {
+      "type": "string",
+      "description": "Full story text (will be parsed by OCR engine)"
+    },
+    "word_count": {
+      "type": "number",
+      "description": "Total word count"
+    },
+    "estimated_read_time_minutes": {
+      "type": "number",
+      "description": "Time to read story aloud"
+    },
+    "cover_image_url": {
+      "type": "string",
+      "description": "URL of story cover illustration"
+    },
+    "is_published": {
+      "type": "boolean",
+      "description": "Whether story is live for users"
+    },
+    "source_language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "ja"
+      ],
+      "description": "Original language of the story"
+    }
+  },
+  "required": [
+    "title_en",
+    "title_ja",
+    "difficulty_level",
+    "content_text"
+  ],
+  "name": "BedtimeStory"
+}
